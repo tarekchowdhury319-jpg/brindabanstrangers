@@ -7,22 +7,23 @@
 <script src="/socket.io/socket.io.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#07150e;color:white;min-height:100vh}
-.page{display:none;padding:16px;max-width:480px;margin:0 auto}
+body{background:#07130d;color:#fff;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(#1a2e22 1.2px, transparent 1.2px);background-size:22px 22px;opacity:.7;pointer-events:none;z-index:0}
+.page{display:none;padding:16px;max-width:480px;margin:0 auto;position:relative;z-index:1}
 .page.active{display:block}
-.logo{display:flex;gap:0;margin:20px 0 15px}
+.logo{display:flex;margin:20px 0 15px}
 .c1{width:52px;height:52px;background:#1db584;border-radius:50%}
 .c2{width:52px;height:52px;background:#ff5a6e;border-radius:50%;margin-left:-22px}
 .small{color:#8aa89a;font-size:18px;margin-bottom:12px}
 h1{font-size:46px;line-height:1.1;font-weight:900}
 .sub{color:#9db3a8;font-size:20px;margin:14px 0}
 .online{text-align:center;color:#c8d8cf;font-size:17px;margin:12px 0}
-.online b{color:white}
+.online b{color:#fff}
 .start{display:flex;gap:10px;margin:18px 0}
 .btn-big{flex:1;background:#1db584;color:#04271d;border:none;padding:17px;border-radius:30px;font-size:22px;font-weight:800}
 .btn-arrow{width:62px;height:62px;background:#1db584;border:none;border-radius:50%;font-size:26px}
 .sponsor{background:#0d2419;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin:14px 0}
-.sponsor .icon{width:56px;height:56px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.sponsor .icon{width:56px;height:56px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px}
 .get{border:1px solid #1db584;color:#1db584;padding:8px 16px;border-radius:20px}
 .badge{background:#123324;color:#2ee89e;padding:8px 16px;border-radius:20px;display:inline-block;font-weight:700}
 .checks{text-align:center;margin:16px 0;line-height:1.9;color:#d7e6dc;font-size:17px}
@@ -35,27 +36,27 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 .two{display:flex;gap:10px}
 .opt{flex:1;background:#0d2419;border:1px solid #1a3d2c;padding:14px;border-radius:14px;text-align:center;font-size:16px}
 .opt.active{border:2px solid #1db584}
-.interest{background:#0d2419;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:12px 0}
-.interest small{color:#9db3a8}
-.add{background:#1db584;border:none;padding:10px 18px;border-radius:20px;font-weight:800}
 .agree{background:#0d2419;border-radius:14px;padding:14px;display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.5}
 .agree a{color:#2ee89e}.agree input{width:28px;height:28px;margin-top:3px}
 .start2{width:100%;background:#1db584;color:#04271d;border:none;padding:16px;border-radius:30px;font-size:22px;font-weight:800;opacity:.4}
 .start2.on{opacity:1}
-.chat-head{background:#0d2419;border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between}
-.chat-head b{font-size:19px}.chat-head span{color:#9db3a8}
+#p3{padding:12px 12px 100px}
+.chat-head{background:#0f2118;border-radius:20px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
+.chat-head b{font-size:21px}
+.chat-head span{color:#9db3a8;font-size:16px}
 .dot{width:10px;height:10px;background:#2ee89e;border-radius:50%;display:inline-block}
-.connected{background:#123324;color:#2ee89e;padding:7px 16px;border-radius:20px;display:inline-block;margin:16px auto;font-weight:700}
-.center{text-align:center}
-.say{color:#9db3a8;text-align:center;margin:6px 0 14px}
-.tip{background:#122a3a;border-radius:14px;padding:16px;text-align:center;line-height:1.6;font-size:17px;margin:0 10px}
-.msg{padding:12px 14px;border-radius:14px;background:#16281e;margin:10px 0;max-width:85%;word-break:break-word}
-.me{background:#1db584;color:#04271d;margin-left:auto;text-align:right}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#07150e;padding:10px;display:flex;gap:8px;max-width:480px;margin:0 auto;align-items:center;width:100%}
-.next{background:#e8f5ee;color:#111;border:none;padding:13px 18px;border-radius:30px;font-size:18px;font-weight:700;flex-shrink:0}
-.input{flex:1;min-width:0;background:#16281e;border:none;border-radius:30px;padding:14px 16px;color:white;font-size:16px;outline:none}
-.send{width:50px;height:50px;min-width:50px;background:#1db584;color:white;border:none;border-radius:50%;font-size:20px;flex-shrink:0}
-.status{ text-align:center;color:#2ee89e;font-weight:700;margin:12px 0 }
+.say{color:#8aa89a;text-align:center;margin:22px 0 18px;font-size:19px;line-height:1.4}
+.tip{background:#122637;border-radius:16px;padding:18px;text-align:center;line-height:1.6;font-size:18px;margin:0 6px;color:#e6f0ff}
+#msgs{margin-top:16px;display:flex;flex-direction:column;gap:6px}
+.msg{padding:13px 16px;border-radius:18px;background:#14251c;align-self:flex-start;max-width:85%;font-size:19px;word-break:break-word}
+.me{background:#1db584;color:#04271d;align-self:flex-end;font-weight:600}
+.sent-label{align-self:flex-end;font-size:13px;color:#8aa89a;margin-right:6px;margin-top:-2px}
+.sys{text-align:center;color:#8aa89a;font-size:14px;margin:10px 0}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:transparent;padding:12px 10px calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:480px;margin:0 auto;align-items:center;width:100%;z-index:10}
+.next{background:#e8f5ee;color:#111;border:none;padding:14px 22px;border-radius:30px;font-size:19px;font-weight:700;flex-shrink:0}
+.input{flex:1;min-width:0;background:#1a2a21;border:2px solid #5aa88a;border-radius:30px;padding:14px 16px;color:#fff;font-size:17px;outline:none}
+.input::placeholder{color:#8aa89a}
+.send{width:52px;height:52px;min-width:52px;background:#1db584;color:#07130d;border:none;border-radius:50%;font-size:22px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -67,11 +68,10 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 <p class="online"><span class="dot"></span> <b id="on1">...</b> strangers online now</p>
 <div class="start"><button class="btn-big" onclick="go2()">Start chatting</button><button class="btn-arrow" onclick="go2()">→</button></div>
 <div class="sponsor"><div class="icon">🏫</div><div><small style="color:#9db3a8">Sponsored</small><br><b>Brindaban Govt College<br>Habiganj</b></div><div class="get">Join</div></div>
-<div class="center"><span class="badge">🔒 Zero history</span></div>
+<div style="text-align:center"><span class="badge">🔒 Zero history</span></div>
 <div class="checks">✓ No signup, no profile<br>✓ Chats are temporary<br>✓ Deleted when you leave</div>
 <p class="note">You must be 18 or older to use this site.</p>
 </div>
-
 <div class="page" id="p2">
 <div class="topbar"><span onclick="back1()">‹</span> Before you start</div>
 <div class="rules">
@@ -80,45 +80,41 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 <div class="rule"><span class="tag">CLEAN</span><span>No sexual content.</span></div>
 <div class="rule"><span class="tag">PRIVATE</span><span>No phone numbers, links or social media.</span></div>
 <div class="rule"><span class="tag">NO ADS</span><span>No promoting, selling or scams.</span></div>
-<div class="rule"><span class="tag">REPORT</span><span>Report rule breakers. We review and ban them.</span></div>
+<div class="rule"><span class="tag">REPORT</span><span>Report rule breakers.</span></div>
 </div>
 <div class="who"><p>Who do you want to meet?</p><div class="two"><div class="opt" onclick="sel(this)">🌍 Worldwide</div><div class="opt active" onclick="sel(this)">🇧🇩 Only Brindaban</div></div></div>
 <label class="agree"><input type="checkbox" id="chk" onchange="check()"><span>I am <b>18 or older</b> and agree to the rules, <a>Terms</a> and <a>Privacy Policy</a>.</span></label>
 <button class="start2" id="startBtn" onclick="goChat()">Start chatting</button>
 </div>
-
-<div class="page" id="p3" style="padding-bottom:90px">
-<div class="chat-head"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="margin:0"><div class="c1" style="width:28px;height:28px"></div><div class="c2" style="width:28px;height:28px;margin-left:-14px"></div></div><div><b>Chatting with a stranger</b><br><span><span class="dot"></span> <b id="on2" style="color:white">...</b> online</span></div></div></div>
-<div class="center"><span class="connected" id="connLabel">Looking for stranger...</span></div>
-<p class="say" id="statusText">Waiting for someone to join...</p>
+<div class="page" id="p3">
+<div class="chat-head">
+<div style="display:flex;gap:10px;align-items:center">
+<div class="logo" style="margin:0"><div class="c1" style="width:26px;height:26px"></div><div class="c2" style="width:26px;height:26px;margin-left:-13px"></div></div>
+<div><b>Chatting with a stranger</b><br><span><span class="dot"></span> <b id="on2" style="color:#fff">...</b> online</span></div>
+</div>
+<div style="font-size:26px;color:#9db3a8">⋮</div>
+</div>
+<p class="say" id="statusText">You are now chatting with a stranger. Say hi!</p>
+<div class="tip">Late night tip: never share your phone number or home address, and never agree to meet a stranger alone.</div>
 <div id="msgs"></div>
 </div>
-
 <div class="bottom" id="bottomBar" style="display:none">
 <button class="next" onclick="nextStranger()">Next</button>
 <input class="input" id="inp" placeholder="Type a message">
 <button class="send" onclick="sendMsg()">➤</button>
 </div>
-
 <script>
 const socket = io();
 let paired = false;
-socket.on('online', n=>{ document.getElementById('on1').innerText=n; document.getElementById('on2').innerText=n; });
-socket.on('waiting', ()=>{ paired=false; document.getElementById('connLabel').innerText='Searching...'; document.getElementById('statusText').innerText='Waiting for a stranger...'; });
-socket.on('paired', ()=>{ paired=true; document.getElementById('msgs').innerHTML=''; document.getElementById('connLabel').innerText='Connected'; document.getElementById('statusText').innerText='You are now chatting with a stranger. Say hi!'; addMsg('Stranger connected ✅',''); });
-socket.on('message', m=>{ addMsg('Stranger: '+m,''); });
-socket.on('partner-left', ()=>{ paired=false; document.getElementById('connLabel').innerText='Stranger left'; document.getElementById('statusText').innerText='Stranger left. Press Next for new stranger.'; addMsg('Stranger left the chat. Press Next.',''); });
-
+socket.on('online', n=>{ document.getElementById('on1').innerText=n.toLocaleString(); document.getElementById('on2').innerText=n.toLocaleString(); });
+socket.on('waiting', ()=>{ paired=false; document.getElementById('statusText').innerText='Looking for a stranger...'; });
+socket.on('paired', ()=>{ paired=true; document.getElementById('msgs').innerHTML=''; document.getElementById('statusText').innerText='You are now chatting with a stranger. Say hi!'; });
+socket.on('message', m=>{ addMsg(m,''); });
+socket.on('partner-left', ()=>{ paired=false; document.getElementById('statusText').innerText='Stranger left. Press Next for new stranger.'; });
 function go2(){show('p2')}
 function back1(){show('p1')}
 function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bottomBar').style.display = id=='p3'?'flex':'none';window.scrollTo(0,0)}
 function sel(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active')}
 function check(){document.getElementById('startBtn').classList.toggle('on',document.getElementById('chk').checked)}
 function goChat(){if(!document.getElementById('chk').checked){alert("আগে 18+ এ টিক দাও");return}show('p3')}
-function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;document.getElementById('msgs').appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
-function sendMsg(){let el=document.getElementById('inp');let v=el.value.trim();if(!v)return;if(!paired){alert("এখনো কারো সাথে কানেক্ট হয় নাই, একটু অপেক্ষা করো");return}addMsg("You: "+v,"me");socket.emit('message',v);el.value='';el.focus()}
-function nextStranger(){document.getElementById('msgs').innerHTML='';socket.emit('next');document.getElementById('connLabel').innerText='Searching...';document.getElementById('statusText').innerText='Looking for new stranger...';}
-document.getElementById('inp').addEventListener('keydown',e=>{if(e.key=='Enter')sendMsg()})
-</script>
-</body>
-</html>
+function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;document.getElementById('msgs').appendChild(d);if(cls=='me'){let s=document.createElement('div');s.className='sent-label';s.innerText='Sent';document.getElementById('msgs').appendChild(s)}window.scrollTo(0,document.body.scroll
