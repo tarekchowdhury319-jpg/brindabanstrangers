@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brindaban Strangers</title>
+<style>
+body{margin:0;font-family:Arial;background:#0a2e1a;color:white;text-align:center}
+.header{padding:20px;background:#0f4d2a}
+.header h1{margin:0;font-size:28px}
+.header p{color:#b7ffcc}
+.box{background:white;color:black;margin:15px;padding:20px;border-radius:15px;text-align:left}
+select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
+button{background:#0f4d2a;color:white;border:none;font-weight:bold}
+#chat{display:none}
+.msg{padding:10px;margin:8px 0;border-radius:10px;background:#f1f1f1}
+.me{background:#d1ffdb;text-align:right}
+input{width:78%;padding:12px;border-radius:10px;border:1px solid #ccc}
+.send{width:18%;background:#0f4d2a;color:white;border:none;padding:12px;border-radius:10px}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🌿 Brindaban Strangers</h1>
+<p>বৃন্দাবনের অচেনা কারো সাথে আড্ডা দাও, নাম জানা লাগবে না</p>
+<p>Brindaban Govt College | Habiganj</p>
+</div>
+
+<div class="box" id="startBox">
+<h3>চ্যাট শুরু করো</h3>
+<label>ডিপার্টমেন্ট</label>
+<select><option>Science</option><option>Arts</option><option>Commerce</option></select>
+<label>ইয়ার</label>
+<select><option>Inter 1st Year</option><option>Inter 2nd Year</option><option>Honours</option></select>
+<label>তুমি</label>
+<select><option>ছেলে</option><option>মেয়ে</option></select>
+<button onclick="startChat()">Start Chat ▶</button>
+<p style="font-size:13px;color:gray">নিয়ম: ১. নাম্বার চাওয়া যাবে না ২. খারাপ কথা বলা যাবে না ৩. ১৮+ হতে হবে</p>
+</div>
+
+<div class="box" id="chat">
+<p><b>Stranger connected... ✅</b></p>
+<div id="msgs">
+<div class="msg">Stranger: Hi! Tumi Brindaban er kon year?</div>
+</div>
+<input id="input" placeholder="লিখো...">
+<button class="send" onclick="send()">Send</button><br><br>
+<button onclick="nextChat()" style="background:#ff5722">Next Stranger ⏭️</button>
+<button onclick="report()" style="background:red">Report 🚨</button>
+</div>
+
+<script>
+function startChat(){
+document.getElementById('startBox').style.display='none';
+document.getElementById('chat').style.display='block';
+}
+function send(){
+let v=document.getElementById('input').value;
+if(!v) return;
+let d=document.createElement('div');
+d.className='msg me'; d.innerText='Tumi: '+v;
+document.getElementById('msgs').appendChild(d);
+document.getElementById('input').value='';
+setTimeout(()=>{
+let r=document.createElement('div');
+r.className='msg'; r.innerText='Stranger: Ooo valo! Tumi kon department?';
+document.getElementById('msgs').appendChild(r);
+},1000);
+}
+function nextChat(){alert('নতুন Stranger খুঁজতেছি...'); location.reload();}
+function report(){alert('Report করা হইছে। এই Stranger কে ব্যান করা হইলো।');}
+</script>
+</body>
+</html>
