@@ -26,8 +26,6 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 .badge{background:#123324;color:#2ee89e;padding:8px 16px;border-radius:20px;display:inline-block;font-weight:700}
 .checks{text-align:center;margin:16px 0;line-height:1.9;color:#d7e6dc;font-size:17px}
 .note{color:#8aa89a;text-align:center;font-size:15px;line-height:1.6;padding:0 10px}
-
-/* PAGE 2 */
 .topbar{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;margin:10px 0 18px}
 .rules{background:#0d2419;border-radius:16px;padding:14px}
 .rule{display:flex;gap:12px;margin:13px 0;line-height:1.4}
@@ -47,8 +45,6 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 .agree input{width:28px;height:28px;margin-top:3px}
 .start2{width:100%;background:#1db584;color:#04271d;border:none;padding:16px;border-radius:30px;font-size:22px;font-weight:800;opacity:.4}
 .start2.on{opacity:1}
-
-/* CHAT PAGE */
 .chat-head{background:#0d2419;border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between}
 .chat-head b{font-size:19px}
 .chat-head span{color:#9db3a8}
@@ -59,10 +55,10 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 .tip{background:#122a3a;border-radius:14px;padding:16px;text-align:center;line-height:1.6;font-size:17px;margin:0 10px}
 .msg{padding:12px 14px;border-radius:14px;background:#16281e;margin:10px 0;max-width:85%}
 .me{background:#1db584;color:#04271d;margin-left:auto;text-align:right}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#07150e;padding:10px;display:flex;gap:8px;max-width:480px;margin:0 auto}
-.next{background:#e8f5ee;color:#111;border:none;padding:14px 22px;border-radius:30px;font-size:19px;font-weight:700}
-.input{flex:1;background:#16281e;border:none;border-radius:30px;padding:14px 16px;color:white;font-size:16px;outline:none}
-.send{width:52px;height:52px;background:#1db584;border:none;border-radius:50%;font-size:22px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#07150e;padding:10px 10px calc(10px + env(safe-area-inset-bottom));display:flex;gap:8px;max-width:480px;margin:0 auto;align-items:center;width:100%}
+.next{background:#e8f5ee;color:#111;border:none;padding:13px 18px;border-radius:30px;font-size:18px;font-weight:700;flex-shrink:0}
+.input{flex:1;min-width:0;background:#16281e;border:none;border-radius:30px;padding:14px 16px;color:white;font-size:16px;outline:none}
+.send{width:50px;height:50px;min-width:50px;background:#1db584;color:white;border:none;border-radius:50%;font-size:20px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -86,11 +82,11 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 <div class="topbar"><span onclick="back1()">‹</span> Before you start</div>
 <div class="rules">
 <div class="rule"><span class="tag">AGE 18</span><span>You must be 18 or older. If you are younger, please leave.</span></div>
-<div class="rule"><span class="tag">RESPECT</span><span>No harassment, threats, bullying or <a>hate</a>.</span></div>
+<div class="rule"><span class="tag">RESPECT</span><span>No harassment, threats, bullying or hate.</span></div>
 <div class="rule"><span class="tag">CLEAN</span><span>No sexual content. Do not send or ask for it.</span></div>
 <div class="rule"><span class="tag">PRIVATE</span><span>No phone numbers, links or social media.</span></div>
 <div class="rule"><span class="tag">NO ADS</span><span>No promoting, selling or scams. Nothing illegal.</span></div>
-<div class="rule"><span class="tag">HUMANS ONLY</span><span>No bots or <a>AI agents</a> chatting for you.</span></div>
+<div class="rule"><span class="tag">HUMANS ONLY</span><span>No bots or AI agents chatting for you.</span></div>
 <div class="rule"><span class="tag">REPORT</span><span>Report rule breakers. We review and ban them.</span></div>
 </div>
 <p style="color:#8aa89a;margin:14px 0;line-height:1.6">Chats are deleted when they end. Reported chats are saved so we can review them</p>
@@ -106,7 +102,7 @@ h1{font-size:46px;line-height:1.1;font-weight:900}
 </div>
 
 <!-- PAGE 3 CHAT -->
-<div class="page" id="p3" style="padding-bottom:80px">
+<div class="page" id="p3" style="padding-bottom:90px">
 <div class="chat-head"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="margin:0"><div class="c1" style="width:28px;height:28px"></div><div class="c2" style="width:28px;height:28px;margin-left:-14px"></div></div><div><b>Chatting with a stranger</b><br><span><span class="dot"></span> <b id="on2" style="color:white">1,284</b> online</span></div></div><div style="font-size:24px">⋮</div></div>
 <div class="center"><span class="connected">Connected</span></div>
 <p class="say">You are now chatting with a stranger. Say hi!</p>
@@ -130,10 +126,10 @@ function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remo
 function sel(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active')}
 function addInt(){let i=prompt("Interest লিখো - যেমন: Cricket, Music, Study"); if(i) alert(i+" interest যোগ হইছে!")}
 function check(){document.getElementById('startBtn').classList.toggle('on',document.getElementById('chk').checked)}
-function goChat(){if(!document.getElementById('chk').checked){alert("আগে 18+ এ টিক দাও");return}show('p3');setTimeout(()=>{addMsg("Stranger: Hi! Tumi Brindaban er kon year?","")},800)}
+function goChat(){if(!document.getElementById('chk').checked){alert("আগে 18+ এ টিক দাও");return}show('p3')}
 function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;document.getElementById('msgs').appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
-function send(){let v=document.getElementById('inp').value;if(!v)return;addMsg("You: "+v,"me");document.getElementById('inp').value='';let replies=["Ooo valo! Tumi kon department?","Habiganj er koi thako?","Inter naki Honours?","Haha same! Ar ki khobor?","Brindaban er canteen e geso kokhono?"];setTimeout(()=>addMsg("Stranger: "+replies[Math.floor(Math.random()*replies.length)],""),900)}
-function nextStranger(){document.getElementById('msgs').innerHTML='';addMsg("Looking for new stranger...","");setTimeout(()=>{document.getElementById('msgs').innerHTML='';addMsg("Stranger: Hi! New stranger here.","")},1200)}
+function send(){let el=document.getElementById('inp');let v=el.value.trim();if(!v)return;addMsg("You: "+v,"me");el.value='';el.focus()}
+function nextStranger(){document.getElementById('msgs').innerHTML='';addMsg("Looking for new stranger...","");setTimeout(()=>{document.getElementById('msgs').innerHTML=''},1200)}
 document.getElementById('inp').addEventListener('keydown',e=>{if(e.key=='Enter')send()})
 </script>
 </body>
