@@ -1,74 +1,140 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brindaban Strangers</title>
+<title>Brindaban Strangers - Talk to one random stranger</title>
 <style>
-body{margin:0;font-family:Arial;background:#0a2e1a;color:white;text-align:center}
-.header{padding:20px;background:#0f4d2a}
-.header h1{margin:0;font-size:28px}
-.header p{color:#b7ffcc}
-.box{background:white;color:black;margin:15px;padding:20px;border-radius:15px;text-align:left}
-select,button{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #ccc;font-size:16px}
-button{background:#0f4d2a;color:white;border:none;font-weight:bold}
-#chat{display:none}
-.msg{padding:10px;margin:8px 0;border-radius:10px;background:#f1f1f1}
-.me{background:#d1ffdb;text-align:right}
-input{width:78%;padding:12px;border-radius:10px;border:1px solid #ccc}
-.send{width:18%;background:#0f4d2a;color:white;border:none;padding:12px;border-radius:10px}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#07150e;color:white;min-height:100vh}
+.page{display:none;padding:16px;max-width:480px;margin:0 auto}
+.page.active{display:block}
+.logo{display:flex;gap:0;margin:20px 0 15px}
+.c1{width:52px;height:52px;background:#1db584;border-radius:50%}
+.c2{width:52px;height:52px;background:#ff5a6e;border-radius:50%;margin-left:-22px}
+.small{color:#8aa89a;font-size:18px;margin-bottom:12px}
+h1{font-size:46px;line-height:1.1;font-weight:900}
+.sub{color:#9db3a8;font-size:20px;margin:14px 0}
+.online{text-align:center;color:#c8d8cf;font-size:17px;margin:12px 0}
+.online b{color:white}
+.start{display:flex;gap:10px;margin:18px 0}
+.btn-big{flex:1;background:#1db584;color:#04271d;border:none;padding:17px;border-radius:30px;font-size:22px;font-weight:800}
+.btn-arrow{width:62px;height:62px;background:#1db584;border:none;border-radius:50%;font-size:26px}
+.sponsor{background:#0d2419;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin:14px 0}
+.sponsor .icon{width:56px;height:56px;background:white;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px}
+.get{border:1px solid #1db584;color:#1db584;padding:8px 16px;border-radius:20px}
+.badge{background:#123324;color:#2ee89e;padding:8px 16px;border-radius:20px;display:inline-block;font-weight:700}
+.checks{text-align:center;margin:16px 0;line-height:1.9;color:#d7e6dc;font-size:17px}
+.note{color:#8aa89a;text-align:center;font-size:15px;line-height:1.6;padding:0 10px}
+
+/* PAGE 2 */
+.topbar{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;margin:10px 0 18px}
+.rules{background:#0d2419;border-radius:16px;padding:14px}
+.rule{display:flex;gap:12px;margin:13px 0;line-height:1.4}
+.tag{color:#2ee89e;font-weight:800;min-width:105px;font-size:13px}
+.rule b{color:white}
+.rule a{color:#2ee89e}
+.who{margin:16px 0}
+.who p{color:#9db3a8;margin-bottom:10px}
+.two{display:flex;gap:10px}
+.opt{flex:1;background:#0d2419;border:1px solid #1a3d2c;padding:14px;border-radius:14px;text-align:center;font-size:16px}
+.opt.active{border:2px solid #1db584}
+.interest{background:#0d2419;border-radius:14px;padding:14px;display:flex;justify-content:space-between;align-items:center;margin:12px 0}
+.interest small{color:#9db3a8}
+.add{background:#1db584;border:none;padding:10px 18px;border-radius:20px;font-weight:800}
+.agree{background:#0d2419;border-radius:14px;padding:14px;display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.5}
+.agree a{color:#2ee89e}
+.agree input{width:28px;height:28px;margin-top:3px}
+.start2{width:100%;background:#1db584;color:#04271d;border:none;padding:16px;border-radius:30px;font-size:22px;font-weight:800;opacity:.4}
+.start2.on{opacity:1}
+
+/* CHAT PAGE */
+.chat-head{background:#0d2419;border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:space-between}
+.chat-head b{font-size:19px}
+.chat-head span{color:#9db3a8}
+.dot{width:10px;height:10px;background:#2ee89e;border-radius:50%;display:inline-block}
+.connected{background:#123324;color:#2ee89e;padding:7px 16px;border-radius:20px;display:inline-block;margin:16px auto;font-weight:700}
+.center{text-align:center}
+.say{color:#9db3a8;text-align:center;margin:6px 0 14px}
+.tip{background:#122a3a;border-radius:14px;padding:16px;text-align:center;line-height:1.6;font-size:17px;margin:0 10px}
+.msg{padding:12px 14px;border-radius:14px;background:#16281e;margin:10px 0;max-width:85%}
+.me{background:#1db584;color:#04271d;margin-left:auto;text-align:right}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#07150e;padding:10px;display:flex;gap:8px;max-width:480px;margin:0 auto}
+.next{background:#e8f5ee;color:#111;border:none;padding:14px 22px;border-radius:30px;font-size:19px;font-weight:700}
+.input{flex:1;background:#16281e;border:none;border-radius:30px;padding:14px 16px;color:white;font-size:16px;outline:none}
+.send{width:52px;height:52px;background:#1db584;border:none;border-radius:50%;font-size:22px}
 </style>
 </head>
 <body>
-<div class="header">
-<h1>🌿 Brindaban Strangers</h1>
-<p>বৃন্দাবনের অচেনা কারো সাথে আড্ডা দাও, নাম জানা লাগবে না</p>
-<p>Brindaban Govt College | Habiganj</p>
+
+<!-- PAGE 1 HOME -->
+<div class="page active" id="p1">
+<div class="logo"><div class="c1"></div><div class="c2"></div></div>
+<div class="small">Brindaban Strangers</div>
+<h1>Talk to one<br>random stranger.</h1>
+<p class="sub">Text only. No signup.</p>
+<p class="online"><span class="dot"></span> <b id="on1">1,284</b> strangers online now</p>
+<div class="start"><button class="btn-big" onclick="go2()">Start chatting</button><button class="btn-arrow" onclick="go2()">→</button></div>
+<div class="sponsor"><div class="icon">🏫</div><div><small style="color:#9db3a8">Sponsored</small><br><b>Brindaban Govt College<br>Habiganj</b></div><div class="get">Join</div></div>
+<div class="center"><span class="badge">🔒 Zero history</span></div>
+<div class="checks">✓ No signup, no profile<br>✓ Chats are temporary<br>✓ Deleted when you leave</div>
+<p class="note">We keep no chat history: a chat is deleted as soon as you both leave it. Only a reported chat is kept, for safety review. You must be 18 or older to use this site.</p>
 </div>
 
-<div class="box" id="startBox">
-<h3>চ্যাট শুরু করো</h3>
-<label>ডিপার্টমেন্ট</label>
-<select><option>Science</option><option>Arts</option><option>Commerce</option></select>
-<label>ইয়ার</label>
-<select><option>Inter 1st Year</option><option>Inter 2nd Year</option><option>Honours</option></select>
-<label>তুমি</label>
-<select><option>ছেলে</option><option>মেয়ে</option></select>
-<button onclick="startChat()">Start Chat ▶</button>
-<p style="font-size:13px;color:gray">নিয়ম: ১. নাম্বার চাওয়া যাবে না ২. খারাপ কথা বলা যাবে না ৩. ১৮+ হতে হবে</p>
+<!-- PAGE 2 BEFORE YOU START -->
+<div class="page" id="p2">
+<div class="topbar"><span onclick="back1()">‹</span> Before you start</div>
+<div class="rules">
+<div class="rule"><span class="tag">AGE 18</span><span>You must be 18 or older. If you are younger, please leave.</span></div>
+<div class="rule"><span class="tag">RESPECT</span><span>No harassment, threats, bullying or <a>hate</a>.</span></div>
+<div class="rule"><span class="tag">CLEAN</span><span>No sexual content. Do not send or ask for it.</span></div>
+<div class="rule"><span class="tag">PRIVATE</span><span>No phone numbers, links or social media.</span></div>
+<div class="rule"><span class="tag">NO ADS</span><span>No promoting, selling or scams. Nothing illegal.</span></div>
+<div class="rule"><span class="tag">HUMANS ONLY</span><span>No bots or <a>AI agents</a> chatting for you.</span></div>
+<div class="rule"><span class="tag">REPORT</span><span>Report rule breakers. We review and ban them.</span></div>
+</div>
+<p style="color:#8aa89a;margin:14px 0;line-height:1.6">Chats are deleted when they end. Reported chats are saved so we can review them</p>
+<div class="who"><p>Who do you want to meet?</p>
+<div class="two">
+<div class="opt" onclick="sel(this)">🌍 Worldwide</div>
+<div class="opt active" onclick="sel(this)">🇧🇩 Only Brindaban</div>
+</div></div>
+<div class="interest"><div><b>Match by interests</b><br><small>Meet people who like what you like</small></div><button class="add" onclick="addInt()">Add</button></div>
+<label class="agree"><input type="checkbox" id="chk" onchange="check()"><span>I am <b>18 or older</b> and agree to the rules, <a>Terms</a> and <a>Privacy Policy</a>.</span></label>
+<button class="start2" id="startBtn" onclick="goChat()">Start chatting</button>
+<p style="text-align:center;color:#555;margin-top:10px;font-size:12px">Protected • Brindaban Strangers</p>
 </div>
 
-<div class="box" id="chat">
-<p><b>Stranger connected... ✅</b></p>
-<div id="msgs">
-<div class="msg">Stranger: Hi! Tumi Brindaban er kon year?</div>
+<!-- PAGE 3 CHAT -->
+<div class="page" id="p3" style="padding-bottom:80px">
+<div class="chat-head"><div style="display:flex;gap:10px;align-items:center"><div class="logo" style="margin:0"><div class="c1" style="width:28px;height:28px"></div><div class="c2" style="width:28px;height:28px;margin-left:-14px"></div></div><div><b>Chatting with a stranger</b><br><span><span class="dot"></span> <b id="on2" style="color:white">1,284</b> online</span></div></div><div style="font-size:24px">⋮</div></div>
+<div class="center"><span class="connected">Connected</span></div>
+<p class="say">You are now chatting with a stranger. Say hi!</p>
+<div class="tip" id="tipBox">Late night tip: never share your phone number or home address, and never agree to meet a stranger alone.</div>
+<div id="msgs"></div>
 </div>
-<input id="input" placeholder="লিখো...">
-<button class="send" onclick="send()">Send</button><br><br>
-<button onclick="nextChat()" style="background:#ff5722">Next Stranger ⏭️</button>
-<button onclick="report()" style="background:red">Report 🚨</button>
+
+<div class="bottom" id="bottomBar" style="display:none">
+<button class="next" onclick="nextStranger()">Next</button>
+<input class="input" id="inp" placeholder="Type a message">
+<button class="send" onclick="send()">➤</button>
 </div>
 
 <script>
-function startChat(){
-document.getElementById('startBox').style.display='none';
-document.getElementById('chat').style.display='block';
-}
-function send(){
-let v=document.getElementById('input').value;
-if(!v) return;
-let d=document.createElement('div');
-d.className='msg me'; d.innerText='Tumi: '+v;
-document.getElementById('msgs').appendChild(d);
-document.getElementById('input').value='';
-setTimeout(()=>{
-let r=document.createElement('div');
-r.className='msg'; r.innerText='Stranger: Ooo valo! Tumi kon department?';
-document.getElementById('msgs').appendChild(r);
-},1000);
-}
-function nextChat(){alert('নতুন Stranger খুঁজতেছি...'); location.reload();}
-function report(){alert('Report করা হইছে। এই Stranger কে ব্যান করা হইলো।');}
+let online = 1200 + Math.floor(Math.random()*800);
+document.getElementById('on1').innerText = online.toLocaleString();
+document.getElementById('on2').innerText = online.toLocaleString();
+function go2(){show('p2')}
+function back1(){show('p1')}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('bottomBar').style.display = id=='p3'?'flex':'none';window.scrollTo(0,0)}
+function sel(el){document.querySelectorAll('.opt').forEach(o=>o.classList.remove('active'));el.classList.add('active')}
+function addInt(){let i=prompt("Interest লিখো - যেমন: Cricket, Music, Study"); if(i) alert(i+" interest যোগ হইছে!")}
+function check(){document.getElementById('startBtn').classList.toggle('on',document.getElementById('chk').checked)}
+function goChat(){if(!document.getElementById('chk').checked){alert("আগে 18+ এ টিক দাও");return}show('p3');setTimeout(()=>{addMsg("Stranger: Hi! Tumi Brindaban er kon year?","")},800)}
+function addMsg(t,cls){let d=document.createElement('div');d.className='msg '+cls;d.innerText=t;document.getElementById('msgs').appendChild(d);window.scrollTo(0,document.body.scrollHeight)}
+function send(){let v=document.getElementById('inp').value;if(!v)return;addMsg("You: "+v,"me");document.getElementById('inp').value='';let replies=["Ooo valo! Tumi kon department?","Habiganj er koi thako?","Inter naki Honours?","Haha same! Ar ki khobor?","Brindaban er canteen e geso kokhono?"];setTimeout(()=>addMsg("Stranger: "+replies[Math.floor(Math.random()*replies.length)],""),900)}
+function nextStranger(){document.getElementById('msgs').innerHTML='';addMsg("Looking for new stranger...","");setTimeout(()=>{document.getElementById('msgs').innerHTML='';addMsg("Stranger: Hi! New stranger here.","")},1200)}
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.key=='Enter')send()})
 </script>
 </body>
 </html>
