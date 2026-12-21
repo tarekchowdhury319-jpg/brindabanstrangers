@@ -1,51 +1,5 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Brindaban Strangers - Talk to one random stranger</title>
-<script src="/socket.io/socket.io.js"></script>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#07130d;color:#fff;min-height:100vh}
-body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(#1a2e22 1.2px, transparent 1.2px);background-size:22px 22px;opacity:.7;pointer-events:none;z-index:0}
-.page{display:none;padding:16px;max-width:480px;margin:0 auto;position:relative;z-index:1}
-.page.active{display:block}
-.logo{display:flex;margin:20px 0 15px}
-.c1{width:52px;height:52px;background:#1db584;border-radius:50%}
-.c2{width:52px;height:52px;background:#ff5a6e;border-radius:50%;margin-left:-22px}
-.small{color:#8aa89a;font-size:18px;margin-bottom:12px}
-h1{font-size:46px;line-height:1.1;font-weight:900}
-.sub{color:#9db3a8;font-size:20px;margin:14px 0}
-.online{text-align:center;color:#c8d8cf;font-size:17px;margin:12px 0}
-.online b{color:#fff}
-.start{display:flex;gap:10px;margin:18px 0}
-.btn-big{flex:1;background:#1db584;color:#04271d;border:none;padding:17px;border-radius:30px;font-size:22px;font-weight:800}
-.btn-arrow{width:62px;height:62px;background:#1db584;border:none;border-radius:50%;font-size:26px}
-.sponsor{background:#0d2419;border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;margin:14px 0}
-.sponsor .icon{width:56px;height:56px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px}
-.get{border:1px solid #1db584;color:#1db584;padding:8px 16px;border-radius:20px}
-.badge{background:#123324;color:#2ee89e;padding:8px 16px;border-radius:20px;display:inline-block;font-weight:700}
-.checks{text-align:center;margin:16px 0;line-height:1.9;color:#d7e6dc;font-size:17px}
-.note{color:#8aa89a;text-align:center;font-size:15px;line-height:1.6;padding:0 10px}
-.topbar{display:flex;align-items:center;gap:12px;font-size:24px;font-weight:800;margin:10px 0 18px}
-.rules{background:#0d2419;border-radius:16px;padding:14px}
-.rule{display:flex;gap:12px;margin:13px 0;line-height:1.4}
-.tag{color:#2ee89e;font-weight:800;min-width:105px;font-size:13px}
-.who{margin:16px 0}.who p{color:#9db3a8;margin-bottom:10px}
-.two{display:flex;gap:10px}
-.opt{flex:1;background:#0d2419;border:1px solid #1a3d2c;padding:14px;border-radius:14px;text-align:center;font-size:16px}
-.opt.active{border:2px solid #1db584}
-.agree{background:#0d2419;border-radius:14px;padding:14px;display:flex;gap:10px;align-items:flex-start;margin:12px 0;line-height:1.5}
-.agree a{color:#2ee89e}.agree input{width:28px;height:28px;margin-top:3px}
-.start2{width:100%;background:#1db584;color:#04271d;border:none;padding:16px;border-radius:30px;font-size:22px;font-weight:800;opacity:.4}
-.start2.on{opacity:1}
-#p3{padding:12px 12px 100px}
-.chat-head{background:#0f2118;border-radius:20px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
-.chat-head b{font-size:21px}
-.chat-head span{color:#9db3a8;font-size:16px}
-.dot{width:10px;height:10px;background:#2ee89e;border-radius:50%;display:inline-block}
-.say{color:#8aa89a;text-align:center;margin:22px 0 18px;font-size:19px;line-height:1.4}
-.tip{background:#122637;border-radius:16px;padding:18px;text-align:center;line-height:1.6;font-size:18px;margin:0 6px;color:#e6f0ff}
-#msgs{margin-top:16px;display:flex;flex-direction:column;gap:6px}
-.msg{padding:13px 16px;border
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Brindaban Strangers</title><script src="/socket.io/socket.io.js"></script><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#07130d;color:#fff}body::before{content:"";position:fixed;inset:0;background-image:radial-gradient(#1a2e22 1px,transparent 1px);background-size:22px 22px} .w{max-width:480px;margin:0 auto;padding:14px;position:relative}.h{background:#0f2118;border-radius:20px;padding:12px;display:flex;justify-content:space-between;align-items:center}.h b{font-size:20px}.h span{color:#9db3a8}.say{color:#8aa89a;text-align:center;margin:20px 0;font-size:18px}.tip{background:#122637;border-radius:16px;padding:16px;text-align:center;line-height:1.5}#m{display:flex;flex-direction:column;gap:6px;margin-top:14px}.msg{background:#14251c;padding:12px 15px;border-radius:18px;align-self:flex-start;max-width:85%}.me{background:#1db584;color:#04271d;align-self:flex-end;font-weight:700}.b{position:fixed;bottom:0;left:0;right:0;max-width:480px;margin:auto;display:flex;gap:8px;padding:12px}.n{background:#e8f5ee;border:none;padding:13px 20px;border-radius:30px;font-weight:700}.i{flex:1;background:#1a2a21;border:2px solid #5aa88a;border-radius:30px;padding:13px;color:#fff;outline:none}.s{width:52px;height:52px;background:#1db584;border:none;border-radius:50%;font-size:20px}.home{text-align:center;padding:40px 16px}.home h1{font-size:42px;line-height:1.1}.btn{background:#1db584;color:#04271d;border:none;padding:16px 30px;border-radius:30px;font-size:20px;font-weight:800;margin:20px 0}.hid{display:none}</style></head><body>
+<div class="w home" id="home"><h1>Talk to one<br>random stranger.</h1><p style="color:#9db3a8;margin:12px">Text only. No signup.</p><p>● <b id="on">...</b> online</p><button class="btn" onclick="go()">Start chatting →</button><p style="color:#8aa89a">You must be 18 or older</p></div>
+<div class="w hid" id="chat"><div class="h"><div><b>Chatting with a stranger</b><br><span>● <b id="on2" style="color:#fff">...</b> online</span></div><div>⋮</div></div><p class="say" id="st">You are now chatting with a stranger. Say hi!</p><div class="tip">Late night tip: never share your phone number or home address, and never agree to meet a stranger alone.</div><div id="m"></div></div>
+<div class="b hid" id="bar"><button class="n" onclick="next()">Next</button><input class="i" id="inp" placeholder="Type a message"><button class="s" onclick="send()">➤</button></div>
+<script>const s=io();let p=false;s.on('online',n=>{on.innerText=n;on2.innerText=n});s.on('waiting',()=>{p=false;st.innerText='Looking for a stranger...'});s.on('paired',()=>{p=true;m.innerHTML='';st.innerText='You are now chatting with a stranger. Say hi!'});s.on('message',t=>{add(t,'')});s.on('partner-left',()=>{p=false;st.innerText='Stranger left. Press Next.'});function go(){home.classList.add('hid');chat.classList.remove('hid');bar.style.display='flex'}function add(t,c){let d=document.createElement('div');d.className='msg '+c;d.innerText=t;m.appendChild(d);window.scrollTo(0,9999)}function send(){let v=inp.value.trim();if(!v||!p)return;add(v,'me');s.emit('message',v);inp.value=''}function next(){m.innerHTML='';s.emit('next');st.innerText='Looking for new stranger...'}inp.addEventListener('keydown',e=>{if(e.key=='Enter')send()})</script></body></html>
